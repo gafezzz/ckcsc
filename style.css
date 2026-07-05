@@ -796,8 +796,10 @@ section:last-of-type {
   border: 1px solid var(--border-soft);
   background: radial-gradient(circle at 30% 30%, #1a1a1a 0%, #000 70%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   font-size: 14px;
   letter-spacing: 0.15em;
   color: var(--text-dim);
@@ -806,12 +808,41 @@ section:last-of-type {
   cursor: pointer;
 }
 
+.badge-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.badge-icon-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-icon-link i {
+  font-size: 18px;
+  opacity: 0;
+  transition: all .3s var(--ease);
+}
+
+.logo-badge:hover .badge-icon-link i {
+  opacity: 0.5;
+}
+
+.logo-badge:hover .badge-icon-link:hover i {
+  opacity: 1;
+  color: var(--text);
+  transform: scale(1.1);
+}
+
 .logo-badge::after {
   content: attr(data-name);
   position: absolute;
-  bottom: -32px;
+  bottom: -26px;
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  transform: translateX(-50%) translateY(16px);
   font-size: 12px;
   color: var(--text-muted);
   letter-spacing: 0.1em;
