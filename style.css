@@ -302,9 +302,8 @@ section:last-of-type {
   transform: translateY(-3px);
 }
 
-.social-icon svg {
-  width: 18px;
-  height: 18px;
+.social-icon .hgi {
+  font-size: 18px;
 }
 
 /* ============ Section 2: Team Members ============ */
@@ -370,22 +369,33 @@ section:last-of-type {
   margin-bottom: 16px;
 }
 
-.member-ig {
+.member-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--text-dim);
-  transition: color .25s var(--ease);
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  transition: all .25s var(--ease);
 }
 
-.member-ig:hover {
+.social-icon-btn:hover {
   color: var(--text);
+  border-color: var(--border-soft);
+  background: var(--border);
+  transform: translateY(-2px);
 }
 
-.member-ig svg {
-  width: 14px;
-  height: 14px;
+.social-icon-btn.hgi .hgi {
+  font-size: 20px;
 }
 
 /* ============ Section 3: Courses Grid ============ */
