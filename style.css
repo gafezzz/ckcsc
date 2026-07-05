@@ -94,28 +94,16 @@ button {
   display: flex;
   gap: 36px;
   list-style: none;
+  position: relative;
 }
 
 .nav-links a {
-  position: relative;
   font-size: 14px;
   font-weight: 500;
   color: var(--text-muted);
   padding: 6px 0;
   transition: color .25s var(--ease);
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 2px;
-  background: var(--text);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform .3s var(--ease);
+  z-index: 1;
 }
 
 .nav-links a:hover {
@@ -126,8 +114,14 @@ button {
   color: var(--text);
 }
 
-.nav-links a.active::after {
-  transform: scaleX(1);
+/* 滑動底線指示器 */
+.nav-slider {
+  position: absolute;
+  bottom: -4px;
+  height: 2px;
+  background: var(--text);
+  transition: left .35s var(--ease), width .35s var(--ease);
+  z-index: 0;
 }
 
 .nav-toggle {

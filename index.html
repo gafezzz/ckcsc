@@ -21,6 +21,7 @@
         <li><a href="#courses">課程介紹</a></li>
         <li><a href="#activities">活動介紹</a></li>
         <li><a href="#izcc">IZCC</a></li>
+        <div class="nav-slider" id="navSlider"></div>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -561,24 +562,70 @@
       a.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // ============ Active Nav on Scroll ============
-    const sections = document.querySelectorAll('section[id]');
+    // ============ Sliding Nav Indicator (Desktop Only) ============
+    const navSlider = document.getElementById('navSlider');
     const navAnchors = document.querySelectorAll('.nav-links a');
+    let isScrolling = false; // 鎖定標誌，防止跳轉途中更新指示器
 
-    const observer = new IntersectionObserver((entries) => {
+    function updateNavSlider(anchor) {
+      if (!anchor || window.innerWidth <= 640) return;
+      navSlider.style.left = anchor.offsetLeft + 'px';
+      navSlider.style.width = anchor.offsetWidth + 'px';
+    }
+
+    // Initialize slider position
+    const activeNav = document.querySelector('.nav-links a.active');
+    if (activeNav) updateNavSlider(activeNav);
+
+    // Update slider on click
+    navAnchors.forEach(a => {
+      a.addEventListener('click', (e) => {
+        // 設置鎖定，防止跳轉途中更新
+        isScrolling = true;
+
+        navAnchors.forEach(link => link.classList.remove('active'));
+        a.classList.add('active');
+        updateNavSlider(a);
+
+        // 350ms 後解鎖（與 CSS transition 時間匹配）
+        setTimeout(() => {
+          isScrolling = false;
+        }, 350);
+      });
+    });
+
+    // Update slider on scroll (active nav change)
+    const sections = document.querySelectorAll('section[id]');
+    const scrollObserver = new IntersectionObserver((entries) => {
+      if (isScrolling) return; // 鎖定中跳過更新
+
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
-          navAnchors.forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-          });
+          const targetLink = document.querySelector('.nav-links a[href="#' + id + '"]');
+          if (targetLink) {
+            navAnchors.forEach(link => link.classList.remove('active'));
+            targetLink.classList.add('active');
+            updateNavSlider(targetLink);
+          }
         }
       });
     }, {
       rootMargin: '-40% 0px -55% 0px',
       threshold: 0
     });
-    sections.forEach(s => observer.observe(s));
+    sections.forEach(s => scrollObserver.observe(s));
+
+    // Reset on window resize
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 640) {
+        navSlider.style.left = '';
+        navSlider.style.width = '';
+      } else {
+        const currentActive = document.querySelector('.nav-links a.active');
+        if (currentActive) updateNavSlider(currentActive);
+      }
+    });
 
     // ============ Reveal on Scroll ============
     const revealObserver = new IntersectionObserver((entries) => {
@@ -590,6 +637,11 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ============ Hide slider on mobile ============
+    if (window.innerWidth <= 640 && navSlider) {
+      navSlider.style.display = 'none';
+    }
 
     // ============ 活動時間線點擊切換 ============
     const timelineItems = document.querySelectorAll('.tl-item');
